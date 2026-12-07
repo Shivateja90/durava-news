@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durava News - Admin Panel</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    background: #eee;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #fff000;
+    border-bottom: 5px solid #07894b;
+    padding: 16px 10px;
+    text-align: center;
+}
+
+header h1 {
+    color: #e00000;
+    font-size: 30px;
+    margin: 0;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 800px;
+    margin: 18px auto;
+    background: white;
+    padding: 18px;
+    border: 1px solid #ccc;
+}
+
+h2 {
+    color: #a00055;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 9px;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    margin: 7px 4px 0 0;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.publish {
+    width: 100%;
+    background: #07894b;
+    color: white;
+    font-size: 17px;
+    margin-top: 18px;
+}
+
+.edit {
+    background: #1769aa;
+    color: white;
+}
+
+.delete {
+    background: #c00000;
+    color: white;
+}
+
+.cancel {
+    background: #555;
+    color: white;
+}
+
+.news-item {
+    border-bottom: 1px solid #ccc;
+    padding: 12px 3px;
+    overflow-wrap: anywhere;
+}
+
+.news-item h3 {
+    color: #a00055;
+    margin-bottom: 5px;
+}
+
+.news-item img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    margin-top: 8px;
+}
+
+.news-meta {
+    color: #777;
+    font-size: 13px;
+}
+
+#message {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+    margin-top: 10px;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 5px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 12px;
+        margin: 10px auto;
+    }
+
+    button {
+        padding: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DURAVA NEWS</h1>
+    <p>తెలుగు డిజిటల్ దినపత్రిక - Admin Panel</p>
+</header>
+
+<div class="container">
+
+    <h2 id="formTitle">Upload Today's News</h2>
+
+    <form id="newsForm">
+
+        <input type="hidden" id="newsId">
+
+        <label>News Headline / వార్త శీర్షిక</label>
+        <input
+            type="text"
+            id="title"
+            placeholder="Enter news headline"
+            required
+        >
+
+        <label>News Content / వార్త వివరాలు</label>
+        <textarea
+            id="content"
+            placeholder="Write your news in Telugu or English..."
+            required
+        ></textarea>
+
+        <label>Category / వార్త వర్గం</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="స్థానికం">స్థానికం</option>
+            <option value="రాజకీయాలు">రాజకీయాలు</option>
+            <option value="విద్య">విద్య</option>
+            <option value="క్రీడలు">క్రీడలు</option>
+            <option value="వ్యవసాయం">వ్యవసాయం</option>
+            <option value="సినిమా">సినిమా</option>
+            <option value="ఆరోగ్యం">ఆరోగ్యం</option>
+            <option value="నేరాలు">నేరాలు</option>
+            <option value="Local">Local</option>
+            <option value="Politics">Politics</option>
+            <option value="Education">Education</option>
+            <option value="Sports">Sports</option>
+            <option value="Business">Business</option>
+        </select>
+
+        <label>Location / ప్రాంతం</label>
+        <input
+            type="text"
+            id="location"
+            placeholder="Example: Vemulawada, Hyderabad"
+        >
+
+        <label>News Image URL / ఫోటో లింక్</label>
+        <input
+            type="url"
+            id="imageUrl"
+            placeholder="Paste a publicly accessible image URL"
+        >
+
+        <img id="preview" alt="Image preview">
+
+        <button type="submit" class="publish" id="submitButton">
+            PUBLISH NEWS
+        </button>
+
+        <button
+            type="button"
+            class="cancel"
+            id="cancelButton"
+            onclick="resetForm()"
+            hidden
+        >
+            Cancel Edit
+        </button>
+
+    </form>
+
+    <div id="message" aria-live="polite"></div>
+
+</div>
+
+<div class="container">
+
+    <h2>Published News / ప్రచురించిన వార్తలు</h2>
+
+    <div id="newsList">Loading news...</div>
+
+</div>
+
+<script>
+
+const API = "/api/news";
+
+const form = document.getElementById("newsForm");
+const message = document.getElementById("message");
+const imageInput = document.getElementById("imageUrl");
+const preview = document.getElementById("preview");
+
+/* IMAGE PREVIEW */
+
+imageInput.addEventListener("input", function() {
+
+    const url = imageInput.value.trim();
+
+    if (!url) {
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+        return;
+    }
+
+    preview.src = url;
+    preview.style.display = "block";
+
+    preview.onerror = function() {
+        preview.style.display = "none";
+    };
+
+});
+
+/* LOAD ALL NEWS */
+
+async function loadNews() {
+
+    const list = document.getElementById("newsList");
+
+    list.textContent = "Loading news...";
+
+    try {
+
+        const response = await fetch(API);
+
+        if (!response.ok) {
+            throw new Error("Could not load news");
+        }
+
+        const news = await response.json();
+
+        list.replaceChildren();
+
+        if (!Array.isArray(news) || news.length === 0) {
+
+            list.textContent = "No news published yet.";
+
+            return;
+        }
+
+        news.slice().reverse().forEach(item => {
+
+            const article = document.createElement("div");
+            article.className = "news-item";
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.title || "";
+
+            const meta = document.createElement("div");
+            meta.className = "news-meta";
+            meta.textContent =
+                (item.category || "") + " | " +
+                (item.location || "");
+
+            const content = document.createElement("p");
+            content.textContent = item.content || "";
+
+            article.append(heading, meta, content);
+
+            if (item.imageUrl) {
+
+                const image = document.createElement("img");
+
+                image.src = item.imageUrl;
+                image.alt = item.title || "News photo";
+
+                image.onerror = function() {
+                    image.remove();
+                };
+
+                article.appendChild(image);
+            }
+
+            const editButton = document.createElement("button");
+
+            editButton.className = "edit";
+            editButton.textContent = "Edit";
+
+            editButton.addEventListener("click", function() {
+                editNews(item);
+            });
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.className = "delete";
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", function() {
+                deleteNews(item.id);
+            });
+
+            article.append(editButton, deleteButton);
+
+            list.appendChild(article);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        list.textContent =
+            "Unable to load news. Please check the server.";
+
+    }
+
+}
+
+/* PUBLISH OR UPDATE */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const id = document.getElementById("newsId").value;
+
+    const news = {
+
+        title: document.getElementById("title").value.trim(),
+
+        content: document.getElementById("content").value.trim(),
+
+        category: document.getElementById("category").value,
+
+        location: document.getElementById("location").value.trim(),
+
+        imageUrl: document.getElementById("imageUrl").value.trim()
+
+    };
+
+    if (!news.title || !news.content || !news.category) {
+
+        message.textContent = "Please fill all required fields.";
+
+        return;
+    }
+
+    const submitButton = document.getElementById("submitButton");
+
+    submitButton.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+
+        const response = await fetch(
+            id ? API + "/" + id : API,
+            {
+                method: id ? "PUT" : "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(news)
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not save news");
+        }
+
+        message.textContent = id
+            ? "News updated successfully!"
+            : "News published successfully!";
+
+        resetForm();
+
+        await loadNews();
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent =
+            "Failed to save news. Please check the server.";
+
+    } finally {
+
+        submitButton.disabled = false;
+
+    }
+
+});
+
+/* EDIT NEWS */
+
+function editNews(item) {
+
+    document.getElementById("newsId").value = item.id;
+
+    document.getElementById("title").value = item.title || "";
+
+    document.getElementById("content").value = item.content || "";
+
+    document.getElementById("category").value = item.category || "";
+
+    document.getElementById("location").value = item.location || "";
+
+    document.getElementById("imageUrl").value = item.imageUrl || "";
+
+    document.getElementById("formTitle").textContent = "Edit News";
+
+    document.getElementById("submitButton").textContent = "UPDATE NEWS";
+
+    document.getElementById("cancelButton").hidden = false;
+
+    if (item.imageUrl) {
+        preview.src = item.imageUrl;
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+/* DELETE NEWS */
+
+async function deleteNews(id) {
+
+    if (!confirm("Are you sure you want to delete this news?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API + "/" + id, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Delete failed");
+        }
+
+        message.textContent = "News deleted successfully!";
+
+        await loadNews();
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent = "Unable to delete news.";
+
+    }
+
+}
+
+/* RESET FORM */
+
+function resetForm() {
+
+    form.reset();
+
+    document.getElementById("newsId").value = "";
+
+    document.getElementById("formTitle").textContent =
+        "Upload Today's News";
+
+    document.getElementById("submitButton").textContent =
+        "PUBLISH NEWS";
+
+    document.getElementById("cancelButton").hidden = true;
+
+    preview.style.display = "none";
+    preview.removeAttribute("src");
+
+}
+
+/* START */
+
+loadNews();
+
+</script>
+
+</body>
+</html>
