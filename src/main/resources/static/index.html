@@ -4,328 +4,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DURAVA NEWS - తెలుగు దినపత్రిక</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>ద్రవ - తెలుగు డిజిటల్ దినపత్రిక</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 
 body {
-    background: #d9d7d0;
+    margin: 0;
+    background: #e5e5e5;
     color: #171717;
-    font-family: 'Noto Serif Telugu', serif;
+    font-family: "Noto Sans Telugu", "Gautami", Arial, sans-serif;
 }
 
-.newspaper {
+.paper {
+    width: 100%;
     max-width: 1200px;
-    margin: 20px auto;
-    background: #fffefa;
-    padding: 22px;
-    box-shadow: 0 4px 25px #0003;
+    margin: 15px auto;
+    background: white;
+    padding: 10px;
 }
 
-.topline {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid #222;
-    padding-bottom: 8px;
-    font-size: 12px;
-}
+/* NEWSPAPER MASTHEAD */
 
 .masthead {
+    background: #fff000;
+    min-height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    border-bottom: 5px solid #16864b;
+}
+
+.logo {
+    color: #ed0000;
+    font-size: clamp(65px, 11vw, 125px);
+    font-weight: 1000;
+    line-height: 1;
+    text-shadow: 2px 3px #b7a000;
+    letter-spacing: -5px;
+}
+
+.logo-subtitle {
+    color: #161616;
+    font-size: 19px;
+    font-weight: bold;
     text-align: center;
-    padding: 15px 0 10px;
+    letter-spacing: 1px;
 }
 
-.masthead h1 {
-    color: #a00000;
-    font-family: Georgia, serif;
-    font-size: clamp(42px, 8vw, 82px);
-    font-weight: 900;
-    letter-spacing: 3px;
+.advertisement {
+    background: #0797d0;
+    color: white;
+    padding: 15px;
+    width: 170px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
 }
 
-.masthead h1 span {
-    color: #151515;
-}
-
-.masthead h2 {
-    font-size: 21px;
-    margin-top: 3px;
-}
-
-.masthead p {
-    font-size: 12px;
-    margin-top: 7px;
-}
+/* DATE STRIP */
 
 .edition {
+    background: #07894b;
+    color: white;
+    padding: 8px 10px;
     display: flex;
     justify-content: space-between;
-    padding: 9px 0;
-    margin-top: 10px;
-    border-top: 3px double #222;
-    border-bottom: 3px double #222;
-    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
 }
 
-nav {
+.navigation {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0;
-    border-bottom: 1px solid #222;
-    margin-bottom: 12px;
-}
-
-nav a {
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #171717;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 11px 5px;
+    background: #f7f0e8;
+    border-bottom: 2px solid #333;
     font-weight: bold;
-    font-size: 13px;
 }
 
-nav a:hover {
-    color: #a00000;
+.navigation span {
+    color: #9c005e;
 }
+
+/* BREAKING NEWS */
 
 .breaking {
     display: flex;
-    background: #a00000;
+    gap: 12px;
+    background: #bd0000;
     color: white;
+    padding: 10px;
+    margin: 9px 0;
+    font-weight: bold;
     overflow: hidden;
-    margin: 12px 0;
-    align-items: center;
 }
 
 .breaking strong {
-    padding: 10px 14px;
-    background: #171717;
+    color: yellow;
     white-space: nowrap;
-    font-family: Arial, sans-serif;
-    font-size: 12px;
 }
 
-.ticker {
-    padding: 9px 0;
-    white-space: nowrap;
+.breaking span {
     overflow: hidden;
-    flex: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
-.ticker span {
-    display: inline-block;
-    padding-left: 100%;
-    animation: scroll 24s linear infinite;
-    font-size: 13px;
-}
+/* MAIN NEWSPAPER STORIES */
 
-@keyframes scroll {
-    to { transform: translateX(-100%); }
-}
-
-.main-headline {
-    text-align: center;
-    padding: 14px 5px;
-    border-bottom: 3px double #222;
-}
-
-.main-headline h2 {
-    font-size: clamp(25px, 4vw, 43px);
-    line-height: 1.55;
-    font-weight: 800;
-}
-
-.main-headline p {
-    font-size: 13px;
-    margin-top: 7px;
-    color: #555;
+.top-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 9px;
 }
 
 .lead {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 18px;
-    padding: 18px 0;
-    border-bottom: 2px solid #222;
+    border: 1px solid #aaa;
+    padding: 8px;
 }
 
-.lead img {
+.lead h1 {
+    font-size: clamp(26px, 4vw, 43px);
+    line-height: 1.4;
+    text-align: center;
+    margin: 3px 0 10px;
+    color: #171717;
+}
+
+.lead h1 span {
+    color: #c90000;
+}
+
+.lead-body {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+}
+
+.lead-image {
     width: 100%;
-    height: 330px;
+    height: 270px;
+    object-fit: cover;
+    border: 1px solid #aaa;
+}
+
+.lead-description {
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.lead-description h2 {
+    color: #ad0064;
+    font-size: 21px;
+    margin: 0 0 7px;
+}
+
+.side {
+    border: 1px solid #aaa;
+    padding: 8px;
+}
+
+.side h2 {
+    color: #a90060;
+    font-size: 23px;
+    line-height: 1.5;
+    border-bottom: 2px solid #ad0064;
+    padding-bottom: 7px;
+}
+
+.side img {
+    width: 100%;
+    height: 160px;
     object-fit: cover;
 }
 
-.lead h2 {
-    font-size: 29px;
-    line-height: 1.6;
-    margin: 10px 0;
-}
-
-.lead p {
+.side p {
     font-size: 14px;
-    line-height: 2;
+    line-height: 1.8;
+    text-align: justify;
 }
 
-.category {
-    color: #a00000;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.meta {
-    font-family: Arial, sans-serif;
-    font-size: 11px;
-    color: #777;
-    margin-top: 12px;
-}
+/* HEADLINE STRIP */
 
 .section-title {
-    font-size: 22px;
-    padding: 9px 0;
-    margin: 15px 0;
-    border-top: 2px solid #222;
-    border-bottom: 1px solid #222;
+    font-size: 25px;
+    font-weight: bold;
+    color: #a90060;
+    border-bottom: 2px solid #333;
+    margin-top: 12px;
+    padding: 8px 3px;
 }
 
-.news-paper-grid {
+/* FOUR NEWSPAPER COLUMNS */
+
+.news-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 5px;
 }
 
 .news-item {
-    padding: 10px;
-    border-right: 1px solid #bbb;
-    border-bottom: 1px solid #bbb;
-    animation: fadeIn .6s ease;
+    padding: 8px;
+    border-right: 1px solid #aaa;
+    border-bottom: 1px solid #aaa;
+    min-width: 0;
 }
 
-.news-item:nth-child(4n) {
-    border-right: none;
+.news-item h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 0 0 5px;
 }
 
 .news-item img {
     width: 100%;
     height: 135px;
     object-fit: cover;
-    margin-bottom: 8px;
-}
-
-.news-item h3 {
-    font-size: 17px;
-    line-height: 1.7;
-    margin: 7px 0;
+    border: 1px solid #bbb;
+    margin: 5px 0;
 }
 
 .news-item p {
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-.news-item .category {
-    font-size: 11px;
-}
-
-.columns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 2px solid #222;
-    margin-top: 25px;
-}
-
-.column {
-    padding: 12px;
-    border-right: 1px solid #bbb;
-}
-
-.column:last-child {
-    border-right: none;
-}
-
-.column h3 {
-    color: #a00000;
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.column p {
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.category {
+    color: #c00068;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.location {
+    color: #a00000;
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
 .empty {
     grid-column: 1 / -1;
-    padding: 35px;
+    padding: 30px;
     text-align: center;
-    font-size: 15px;
+    color: #777;
+    border: 1px dashed #aaa;
 }
 
-footer {
-    border-top: 3px double #222;
-    margin-top: 25px;
-    padding: 20px 5px;
+.footer {
+    background: #07894b;
+    color: white;
+    padding: 14px;
     text-align: center;
+    margin-top: 12px;
+    font-weight: bold;
 }
 
-footer h2 {
-    color: #a00000;
-    font-family: Georgia, serif;
-}
-
-footer p {
-    font-size: 12px;
-    margin-top: 7px;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+/* MOBILE */
 
 @media(max-width: 750px) {
-    .newspaper {
+    .paper {
         margin: 0;
-        padding: 12px;
+        padding: 5px;
     }
 
-    .lead {
-        grid-template-columns: 1fr;
+    .masthead {
+        min-height: 100px;
+        padding: 8px;
     }
 
-    .lead img {
-        height: 240px;
+    .logo {
+        font-size: 68px;
+        letter-spacing: -4px;
     }
 
-    .news-paper-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .logo-subtitle {
+        font-size: 12px;
     }
 
-    .news-item:nth-child(4n) {
-        border-right: 1px solid #bbb;
-    }
-
-    .news-item:nth-child(2n) {
-        border-right: none;
-    }
-
-    .columns {
-        grid-template-columns: 1fr;
-    }
-
-    .column {
-        border-right: none;
-        border-bottom: 1px solid #bbb;
+    .advertisement {
+        width: 105px;
+        font-size: 12px;
+        padding: 8px;
     }
 
     .edition {
         font-size: 10px;
+    }
+
+    .navigation {
+        font-size: 12px;
+    }
+
+    .breaking {
+        font-size: 13px;
+    }
+
+    .top-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lead-body {
+        grid-template-columns: 1fr;
+    }
+
+    .lead-image {
+        height: 220px;
+    }
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-item {
+        padding: 5px;
+    }
+
+    .news-item h2 {
+        font-size: 17px;
+    }
+
+    .news-item img {
+        height: 105px;
+    }
+
+    .news-item p {
+        font-size: 12px;
     }
 }
 
@@ -334,13 +347,13 @@ footer p {
         background: white;
     }
 
-    .newspaper {
+    .paper {
         margin: 0;
         box-shadow: none;
     }
 
-    nav, .breaking {
-        position: static;
+    .navigation {
+        display: none;
     }
 }
 </style>
@@ -348,252 +361,265 @@ footer p {
 
 <body>
 
-<div class="newspaper">
+<div class="paper">
 
-    <div class="topline">
-        <span>తెలుగు ప్రజల దినపత్రిక</span>
-        <span id="today"></span>
-    </div>
-
+    <!-- MASTHEAD -->
     <header class="masthead">
-        <h1>DURAVA <span>NEWS</span></h1>
-        <h2>నిజం కోసం... ప్రజల కోసం...</h2>
-        <p>వేములవాడ | రాజన్న సిరిసిల్ల | తెలంగాణ | భారతదేశం</p>
+        <div>
+            <div class="logo">ద్రవ</div>
+            <div class="logo-subtitle">
+                తెలుగు డిజిటల్ దినపత్రిక
+            </div>
+        </div>
+
+        <div class="advertisement">
+            మీ వార్తలు<br>
+            మీ గొంతు<br>
+            ప్రజల కోసం
+        </div>
     </header>
 
+    <!-- EDITION -->
     <div class="edition">
-        <span>తెలంగాణ ప్రత్యేక సంచిక</span>
-        <span>డిజిటల్ దినపత్రిక</span>
-        <span id="editionDate"></span>
+        <span>సంచిక : 1</span>
+        <span>DURAVA NEWS</span>
+        <span id="date"></span>
+        <span>తెలంగాణ</span>
+        <span>డిజిటల్ ఎడిషన్</span>
     </div>
 
-    <nav>
-        <a href="/">హోమ్</a>
-        <a href="#latest">తాజా వార్తలు</a>
-        <a href="#local">స్థానికం</a>
-        <a href="#politics">రాజకీయాలు</a>
-        <a href="#education">విద్య</a>
-        <a href="#sports">క్రీడలు</a>
+    <!-- MENU -->
+    <nav class="navigation">
+        <span>హోమ్</span>
+        <span>తాజా వార్తలు</span>
+        <span>స్థానికం</span>
+        <span>రాజకీయాలు</span>
+        <span>విద్య</span>
+        <span>క్రీడలు</span>
+        <span>సినిమా</span>
+        <span>వ్యవసాయం</span>
     </nav>
 
+    <!-- BREAKING -->
     <div class="breaking">
-        <strong>BREAKING NEWS</strong>
-        <div class="ticker">
-            <span id="tickerText">దురవ న్యూస్‌కు స్వాగతం | తాజా వార్తలు</span>
+        <strong>BREAKING NEWS :</strong>
+        <span id="breakingText">
+            తాజా వార్తల కోసం దురవ న్యూస్ చూడండి
+        </span>
+    </div>
+
+    <!-- LEAD AND SIDE NEWS -->
+    <div class="top-layout">
+
+        <article class="lead">
+            <h1 id="mainTitle">
+                ప్రజల సమస్యలే <span>మా ప్రధాన లక్ష్యం</span>
+            </h1>
+
+            <div class="lead-body">
+                <div>
+                    <img
+                        id="mainImage"
+                        class="lead-image"
+                        src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000"
+                        alt="ప్రధాన వార్త"
+                    >
+                </div>
+
+                <div class="lead-description">
+                    <h2 id="mainLocation">తాజా వార్తలు</h2>
+                    <p id="mainContent">
+                        ప్రజలకు ఉపయోగపడే వార్తలు, స్థానిక సమస్యలు,
+                        విద్య, వ్యవసాయం, రాజకీయాలు మరియు
+                        ముఖ్యమైన సమాచారాన్ని దురవ న్యూస్ అందిస్తుంది.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <aside class="side">
+            <h2 id="sideTitle">స్థానిక వార్తలు</h2>
+
+            <img
+                id="sideImage"
+                src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800"
+                alt="స్థానిక వార్త"
+            >
+
+            <p id="sideContent">
+                మీ ప్రాంతంలోని ముఖ్యమైన వార్తలు ఇక్కడ ప్రచురించబడతాయి.
+            </p>
+        </aside>
+
+    </div>
+
+    <!-- NEWS COLUMNS -->
+    <div class="section-title">
+        నేటి ముఖ్య వార్తలు
+    </div>
+
+    <section class="news-grid" id="newsContainer">
+        <div class="empty">
+            వార్తలు లోడ్ అవుతున్నాయి...
         </div>
-    </div>
-
-    <div class="main-headline">
-        <h2>ప్రజల గొంతుకగా... ప్రతి ఇంటికి తాజా వార్తలు</h2>
-        <p>నిజమైన సమాచారం | నిష్పక్షపాత వార్తలు | ప్రజా సమస్యలు</p>
-    </div>
-
-    <section id="leadStory" class="lead">
-        <p>వార్తలు లోడ్ అవుతున్నాయి...</p>
     </section>
 
-    <h2 class="section-title" id="latest">తాజా వార్తలు | TODAY'S NEWS</h2>
-
-    <section id="newsGrid" class="news-paper-grid">
-        <div class="empty">వార్తలు లోడ్ అవుతున్నాయి...</div>
-    </section>
-
-    <div class="columns">
-
-        <div class="column" id="local">
-            <h3>స్థానిక వార్తలు</h3>
-            <p>వేములవాడ, సిరిసిల్ల మరియు పరిసర ప్రాంతాల వార్తలు, అభివృద్ధి కార్యక్రమాలు, ప్రజా సమస్యలు.</p>
-        </div>
-
-        <div class="column" id="politics">
-            <h3>రాజకీయ వార్తలు</h3>
-            <p>తెలంగాణ మరియు ఆంధ్రప్రదేశ్ రాజకీయ పరిణామాలు, ప్రభుత్వ నిర్ణయాలు మరియు ప్రజా ప్రతినిధుల కార్యక్రమాలు.</p>
-        </div>
-
-        <div class="column" id="education">
-            <h3>విద్య & ఉద్యోగాలు</h3>
-            <p>విద్యార్థులకు ఉపయోగపడే పరీక్షలు, ఫలితాలు, అడ్మిషన్లు మరియు ఉద్యోగ నోటిఫికేషన్లు.</p>
-        </div>
-
-    </div>
-
-    <div class="columns" id="sports">
-        <div class="column">
-            <h3>క్రీడా వార్తలు</h3>
-            <p>క్రికెట్, ఫుట్‌బాల్ మరియు ఇతర క్రీడల తాజా సమాచారం.</p>
-        </div>
-        <div class="column">
-            <h3>సినిమా వార్తలు</h3>
-            <p>తెలుగు సినిమా పరిశ్రమలో తాజా సమాచారం, సినిమా విడుదలలు మరియు విశేషాలు.</p>
-        </div>
-        <div class="column">
-            <h3>జాతీయ వార్తలు</h3>
-            <p>దేశవ్యాప్తంగా ముఖ్యమైన పరిణామాలు మరియు ప్రజలకు ఉపయోగపడే సమాచారం.</p>
-        </div>
-    </div>
-
-    <footer>
-        <h2>DURAVA NEWS</h2>
-        <p>మీ వార్తలు – మీ గొంతు</p>
-        <p>Contact: duravanews@gmail.com</p>
-        <p>© 2026 DURAVA NEWS. All Rights Reserved.</p>
+    <footer class="footer">
+        DURAVA NEWS
+        <br>
+        ప్రజల కోసం... నిజం కోసం...
     </footer>
 
 </div>
 
 <script>
-const defaultImage =
-"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000";
+const dateElement = document.getElementById("date");
 
-const dateText = new Date().toLocaleDateString("te-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-});
+dateElement.textContent = new Date().toLocaleDateString(
+    "te-IN",
+    {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    }
+);
 
-document.getElementById("today").textContent = dateText;
-document.getElementById("editionDate").textContent = dateText;
+const fallbackImage =
+"https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800";
 
-function makeImage(url, title) {
-    const img = document.createElement("img");
-    img.src = url || defaultImage;
-    img.alt = title || "Durava News";
-    img.loading = "lazy";
+const categoryImages = {
+    "స్థానికం": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800",
+    "రాజకీయాలు": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800",
+    "విద్య": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",
+    "క్రీడలు": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800",
+    "సినిమా": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800",
+    "వ్యవసాయం": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"
+};
 
-    img.onerror = function() {
-        this.onerror = null;
-        this.src = defaultImage;
-    };
-
-    return img;
+function titleOf(news) {
+    return news.title || "శీర్షిక లేదు";
 }
 
-function makeMeta(news) {
-    const meta = document.createElement("div");
-    meta.className = "meta";
+function contentOf(news) {
+    return news.content || "వార్త వివరాలు అందుబాటులో లేవు.";
+}
 
-    let date = "తేదీ అందుబాటులో లేదు";
+function categoryOf(news) {
+    return news.category || "తాజా వార్తలు";
+}
 
-    if (news.publishedAt) {
-        const d = new Date(news.publishedAt);
-        if (!isNaN(d.getTime())) {
-            date = d.toLocaleDateString("te-IN");
-        }
+function imageOf(news) {
+    return news.imageUrl ||
+           news.image_url ||
+           categoryImages[categoryOf(news)] ||
+           fallbackImage;
+}
+
+function addText(parent, tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    parent.appendChild(element);
+    return element;
+}
+
+function renderNews(newsList) {
+    const container = document.getElementById("newsContainer");
+
+    if (!newsList.length) {
+        container.innerHTML =
+            '<div class="empty">ఇంకా వార్తలు ప్రచురించబడలేదు.</div>';
+        return;
     }
 
-    meta.textContent =
-        (news.location || "తెలంగాణ") + " | " + date;
+    // Main story
+    const first = newsList[0];
 
-    return meta;
-}
+    document.getElementById("mainTitle").textContent =
+        titleOf(first);
 
-function showEmpty(element, message) {
-    element.replaceChildren();
-    const box = document.createElement("div");
-    box.className = "empty";
-    box.textContent = message;
-    element.appendChild(box);
-}
+    document.getElementById("mainImage").src =
+        imageOf(first);
 
-function createCard(news) {
-    const article = document.createElement("article");
-    article.className = "news-item";
+    document.getElementById("mainLocation").textContent =
+        first.location || categoryOf(first);
 
-    article.appendChild(makeImage(news.imageUrl, news.title));
+    document.getElementById("mainContent").textContent =
+        contentOf(first);
 
-    const category = document.createElement("div");
-    category.className = "category";
-    category.textContent = news.category || "తాజా వార్తలు";
+    document.getElementById("breakingText").textContent =
+        titleOf(first);
 
-    const title = document.createElement("h3");
-    title.textContent = news.title || "శీర్షిక లేదు";
+    // Side story
+    if (newsList.length > 1) {
+        const second = newsList[1];
 
-    const content = document.createElement("p");
-    content.textContent = news.content || "";
+        document.getElementById("sideTitle").textContent =
+            titleOf(second);
 
-    article.appendChild(category);
-    article.appendChild(title);
-    article.appendChild(content);
-    article.appendChild(makeMeta(news));
+        document.getElementById("sideImage").src =
+            imageOf(second);
 
-    return article;
-}
+        document.getElementById("sideContent").textContent =
+            contentOf(second);
+    }
 
-async function loadNews() {
-    const lead = document.getElementById("leadStory");
-    const grid = document.getElementById("newsGrid");
+    // Newspaper columns
+    container.replaceChildren();
 
-    try {
-        const response = await fetch("/api/news");
+    newsList.slice(2).forEach(news => {
+        const article = document.createElement("article");
+        article.className = "news-item";
 
-        if (!response.ok) {
-            throw new Error("API error " + response.status);
-        }
+        addText(article, "div", "category", categoryOf(news));
+        addText(article, "h2", "", titleOf(news));
 
-        const articles = await response.json();
+        const image = document.createElement("img");
+        image.src = imageOf(news);
+        image.alt = "వార్త చిత్రం";
+        image.onerror = () => {
+            image.onerror = null;
+            image.src = fallbackImage;
+        };
+        article.appendChild(image);
 
-        if (!Array.isArray(articles) || articles.length === 0) {
-            showEmpty(lead, "వార్తలు అందుబాటులో లేవు");
-            showEmpty(grid, "కొత్త వార్తల కోసం వేచి ఉండండి");
-            return;
-        }
+        addText(article, "p", "", contentOf(news));
 
-        articles.sort((a, b) =>
-            new Date(b.publishedAt || 0) -
-            new Date(a.publishedAt || 0)
+        addText(
+            article,
+            "div",
+            "location",
+            news.location || "దురవ న్యూస్"
         );
 
-        const first = articles[0];
-
-        lead.replaceChildren();
-
-        const image = makeImage(first.imageUrl, first.title);
-
-        const content = document.createElement("div");
-
-        const category = document.createElement("div");
-        category.className = "category";
-        category.textContent = first.category || "ప్రధాన వార్త";
-
-        const title = document.createElement("h2");
-        title.textContent = first.title || "తాజా వార్త";
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = first.content || "";
-
-        content.appendChild(category);
-        content.appendChild(title);
-        content.appendChild(paragraph);
-        content.appendChild(makeMeta(first));
-
-        lead.appendChild(image);
-        lead.appendChild(content);
-
-        grid.replaceChildren();
-
-        articles.slice(1).forEach(news => {
-            grid.appendChild(createCard(news));
-        });
-
-        if (articles.length === 1) {
-            showEmpty(grid, "మరిన్ని వార్తలు త్వరలో...");
-        }
-
-        document.getElementById("tickerText").textContent =
-            articles.slice(0, 10)
-                .map(n => n.title)
-                .filter(Boolean)
-                .join("  ✦  ");
-
-    } catch (error) {
-        console.error("News loading error:", error);
-        showEmpty(lead, "వార్తలు లోడ్ కాలేదు. సర్వర్ తనిఖీ చేయండి.");
-        showEmpty(grid, "వార్తలు అందుబాటులో లేవు.");
-    }
+        container.appendChild(article);
+    });
 }
 
-document.addEventListener("DOMContentLoaded", loadNews);
+// Existing Spring Boot API
+fetch("/api/news")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("API response error");
+        }
+        return response.json();
+    })
+    .then(data => {
+        const newsList = Array.isArray(data)
+            ? data
+            : (data.content || []);
+
+        renderNews(newsList);
+    })
+    .catch(error => {
+        console.error(error);
+
+        document.getElementById("newsContainer").innerHTML =
+            '<div class="empty">వార్తలు లోడ్ కాలేదు. API మరియు database connection తనిఖీ చేయండి.</div>';
+    });
 </script>
 
 </body>
 </html>
+
+
