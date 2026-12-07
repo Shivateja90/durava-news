@@ -1,13 +1,10 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="te">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Durava News Channel</title>
+<title>Durava News Channel | దురవ న్యూస్</title>
 
 <style>
 * {
@@ -25,11 +22,12 @@ body {
 header {
     background: #b40000;
     color: white;
-    padding: 22px 5%;
+    padding: 20px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 12px;
 }
 
 .logo {
@@ -86,12 +84,12 @@ nav a:hover {
 .section-title {
     border-left: 5px solid #b40000;
     padding-left: 12px;
-    margin-bottom: 18px;
+    margin: 25px 0 18px;
 }
 
 .hero {
     position: relative;
-    height: 350px;
+    height: 360px;
     overflow: hidden;
     border-radius: 10px;
     margin-bottom: 30px;
@@ -135,8 +133,9 @@ nav a:hover {
 
 .card img {
     width: 100%;
-    height: 210px;
+    height: 220px;
     object-fit: cover;
+    display: block;
 }
 
 .card-content {
@@ -165,6 +164,12 @@ nav a:hover {
     margin-top: 12px;
 }
 
+.photo-note {
+    color: #777;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
 .category-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -180,7 +185,7 @@ nav a:hover {
 
 .category-card img {
     width: 100%;
-    height: 150px;
+    height: 140px;
     object-fit: cover;
 }
 
@@ -195,6 +200,11 @@ nav a:hover {
     margin-bottom: 12px;
     border-radius: 6px;
     border-left: 3px solid #b40000;
+}
+
+.small-news p {
+    margin-top: 6px;
+    line-height: 1.5;
 }
 
 .message {
@@ -238,7 +248,7 @@ footer p {
     }
 
     .category-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 </style>
@@ -256,6 +266,7 @@ footer p {
 
 <nav>
     <a href="/">Home</a>
+    <a href="#latest">Latest News</a>
     <a href="#local">Local News</a>
     <a href="#politics">Politics</a>
     <a href="#education">Education</a>
@@ -270,7 +281,6 @@ footer p {
 
 <main class="container">
 
-    <!-- FEATURED NEWS IMAGE -->
     <div class="hero">
         <img
             src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1400"
@@ -279,19 +289,20 @@ footer p {
         <div class="hero-text">
             <span>WELCOME TO DURAVA NEWS</span>
             <h1>ప్రతి వార్త మీకు చేరువలో</h1>
-            <p>Local News | Telangana | Education | Sports</p>
+            <p>వేములవాడ | రాజన్న సిరిసిల్ల | తెలంగాణ | భారతదేశం</p>
         </div>
     </div>
 
-    <h2 class="section-title">Latest News | తాజా వార్తలు</h2>
+    <h2 class="section-title" id="latest">
+        Latest News | తాజా వార్తలు
+    </h2>
 
     <div class="grid">
 
         <section>
 
-            <!-- NEWS FROM MYSQL DATABASE -->
             <div id="news-list">
-                <div class="message">Loading latest news...</div>
+                <div class="message">వార్తలు లోడ్ అవుతున్నాయి...</div>
             </div>
 
             <h2 class="section-title" id="local">
@@ -302,16 +313,17 @@ footer p {
                 <img
                     src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1000"
                     alt="City news"
+                    loading="lazy"
                 >
                 <div class="card-content">
                     <span class="tag">LOCAL NEWS | స్థానిక వార్తలు</span>
-                    <h3>వేములవాడ వార్తలు</h3>
+                    <h3>వేములవాడ మరియు రాజన్న సిరిసిల్ల వార్తలు</h3>
                     <p>
-                        వేములవాడ మరియు రాజన్న సిరిసిల్ల జిల్లాలోని
-                        తాజా వార్తలు, ప్రజా సమస్యలు మరియు ముఖ్యమైన
-                        సమాచారం ఇక్కడ అందించబడుతుంది.
+                        వేములవాడ, సిరిసిల్ల మరియు చుట్టుపక్కల ప్రాంతాల
+                        ప్రజా సమస్యలు, అభివృద్ధి కార్యక్రమాలు,
+                        స్థానిక సంఘటనల సమాచారం.
                     </p>
-                    <p>Local updates from Vemulawada and nearby areas.</p>
+                    <p class="photo-note">ప్రతీకాత్మక చిత్రం</p>
                 </div>
             </div>
 
@@ -323,6 +335,7 @@ footer p {
                 <img
                     src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=1000"
                     alt="Government building"
+                    loading="lazy"
                 >
                 <div class="card-content">
                     <span class="tag">POLITICS | రాజకీయాలు</span>
@@ -332,7 +345,7 @@ footer p {
                         ప్రజా ప్రతినిధుల కార్యక్రమాలు మరియు
                         ముఖ్యమైన పరిణామాలు.
                     </p>
-                    <p>Telangana political updates and public news.</p>
+                    <p class="photo-note">ప్రతీకాత్మక చిత్రం</p>
                 </div>
             </div>
 
@@ -344,16 +357,17 @@ footer p {
                 <img
                     src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000"
                     alt="Students studying"
+                    loading="lazy"
                 >
                 <div class="card-content">
                     <span class="tag">EDUCATION | విద్య</span>
                     <h3>విద్య మరియు ఉద్యోగ సమాచారం</h3>
                     <p>
-                        విద్యార్థులకు ఉపయోగపడే విద్యా సమాచారం,
-                        పరీక్షల తేదీలు, ఫలితాలు మరియు ఉద్యోగ
-                        నోటిఫికేషన్ల వివరాలు.
+                        విద్యార్థులకు ఉపయోగపడే పరీక్షల తేదీలు,
+                        ఫలితాలు, అడ్మిషన్లు మరియు ప్రభుత్వ
+                        ఉద్యోగ నోటిఫికేషన్ల సమాచారం.
                     </p>
-                    <p>Education, results and job updates.</p>
+                    <p class="photo-note">ప్రతీకాత్మక చిత్రం</p>
                 </div>
             </div>
 
@@ -365,22 +379,24 @@ footer p {
                 <img
                     src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1000"
                     alt="Cricket stadium"
+                    loading="lazy"
                 >
                 <div class="card-content">
                     <span class="tag">SPORTS | క్రీడలు</span>
                     <h3>క్రికెట్ మరియు క్రీడా వార్తలు</h3>
                     <p>
                         క్రికెట్, ఫుట్‌బాల్ మరియు ఇతర క్రీడలకు
-                        సంబంధించిన వార్తలు, మ్యాచ్ వివరాలు
+                        సంబంధించిన మ్యాచ్ వివరాలు, ఫలితాలు
                         మరియు క్రీడాకారుల సమాచారం.
                     </p>
-                    <p>Latest sports and cricket updates.</p>
+                    <p class="photo-note">ప్రతీకాత్మక చిత్రం</p>
                 </div>
             </div>
 
         </section>
 
         <aside>
+
             <h2 class="section-title">Top Stories</h2>
 
             <div class="small-news">
@@ -406,10 +422,12 @@ footer p {
             <h2 class="section-title">Our Categories</h2>
 
             <div class="category-grid">
+
                 <div class="category-card">
                     <img
                         src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600"
                         alt="Local"
+                        loading="lazy"
                     >
                     <h3>Local</h3>
                 </div>
@@ -418,6 +436,7 @@ footer p {
                     <img
                         src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"
                         alt="Politics"
+                        loading="lazy"
                     >
                     <h3>Politics</h3>
                 </div>
@@ -426,6 +445,7 @@ footer p {
                     <img
                         src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600"
                         alt="Education"
+                        loading="lazy"
                     >
                     <h3>Education</h3>
                 </div>
@@ -434,10 +454,13 @@ footer p {
                     <img
                         src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=600"
                         alt="Sports"
+                        loading="lazy"
                     >
                     <h3>Sports</h3>
                 </div>
+
             </div>
+
         </aside>
 
     </div>
@@ -447,6 +470,7 @@ footer p {
     <h3>DURAVA NEWS CHANNEL</h3>
     <p>మీ వార్తలు – మీ గొంతు</p>
     <p>Local News | Telangana | India</p>
+    <p>Contact: duravanews@gmail.com</p>
     <p>© 2026 Durava News Channel. All Rights Reserved.</p>
 </footer>
 
@@ -459,6 +483,7 @@ async function loadNews() {
         "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000";
 
     try {
+
         const response = await fetch("/api/news");
 
         if (!response.ok) {
@@ -466,13 +491,16 @@ async function loadNews() {
         }
 
         const newsArticles = await response.json();
+
         newsList.replaceChildren();
 
-        if (newsArticles.length === 0) {
+        if (!Array.isArray(newsArticles) || newsArticles.length === 0) {
+
             const message = document.createElement("div");
             message.className = "message";
             message.textContent =
                 "No news available | వార్తలు అందుబాటులో లేవు";
+
             newsList.appendChild(message);
             return;
         }
@@ -483,11 +511,14 @@ async function loadNews() {
             card.className = "card";
 
             const image = document.createElement("img");
-            image.src = defaultImage;
-            image.alt = "News image";
+
+            image.src = news.imageUrl || defaultImage;
+            image.alt = news.title || "News image";
             image.loading = "lazy";
+
             image.onerror = function() {
-                this.style.display = "none";
+                this.onerror = null;
+                this.src = defaultImage;
             };
 
             const contentBox = document.createElement("div");
@@ -505,12 +536,13 @@ async function loadNews() {
 
             const meta = document.createElement("div");
             meta.className = "news-meta";
+
             meta.textContent =
-                "Location: " + (news.location || "India") +
-                " | Published: " +
+                "ప్రాంతం: " + (news.location || "India") +
+                " | తేదీ: " +
                 (news.publishedAt
-                    ? new Date(news.publishedAt).toLocaleString()
-                    : "Date unavailable");
+                    ? new Date(news.publishedAt).toLocaleString("te-IN")
+                    : "తేదీ అందుబాటులో లేదు");
 
             contentBox.appendChild(category);
             contentBox.appendChild(title);
@@ -521,9 +553,11 @@ async function loadNews() {
             card.appendChild(contentBox);
 
             newsList.appendChild(card);
+
         });
 
     } catch (error) {
+
         console.error("News loading error:", error);
 
         newsList.replaceChildren();
@@ -531,7 +565,7 @@ async function loadNews() {
         const message = document.createElement("div");
         message.className = "message";
         message.textContent =
-            "Unable to load news. Please refresh the page.";
+            "వార్తలు లోడ్ కాలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.";
 
         newsList.appendChild(message);
     }
