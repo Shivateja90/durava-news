@@ -21,9 +21,18 @@ public class News {
 
     private String location;
 
+    private String imageUrl;
+
     private LocalDateTime publishedAt;
 
     public News() {
+    }
+
+    @PrePersist
+    public void setPublishDate() {
+        if (publishedAt == null) {
+            publishedAt = LocalDateTime.now();
+        }
     }
 
     public Long getId() {
@@ -64,6 +73,14 @@ public class News {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
     }
 
     public LocalDateTime getPublishedAt() {
