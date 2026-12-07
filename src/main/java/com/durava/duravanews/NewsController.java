@@ -15,25 +15,34 @@ public class NewsController {
         this.newsRepository = newsRepository;
     }
 
-    // Get all news
     @GetMapping
     public List<News> getAllNews() {
         return newsRepository.findAll();
     }
 
-    // Add news
     @PostMapping
     public News addNews(@RequestBody News news) {
+        news.setId(null);
         return newsRepository.save(news);
     }
 
-    // Get news by ID
     @GetMapping("/{id}")
     public News getNewsById(@PathVariable Long id) {
         return newsRepository.findById(id).orElse(null);
     }
 
-    // Delete news
+    @PutMapping("/{id}")
+    public News updateNews(@PathVariable Long id, @RequestBody News updatedNews) {
+        return newsRepository.findById(id).map(news -> {
+            news.setTitle(updatedNews.getTitle());
+            news.setContent(updatedNews.getContent());
+            news.setCategory(updatedNews.getCategory());
+            news.setLocation(updatedNews.getLocation());
+            news.setImageUrl(updatedNews.getImageUrl());
+            return newsRepository.save(news);
+        }).orElse(null);
+    }
+
     @DeleteMapping("/{id}")
     public void deleteNews(@PathVariable Long id) {
         newsRepository.deleteById(id);
