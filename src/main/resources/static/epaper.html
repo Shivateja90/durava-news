@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durava News ePaper</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#d8d8d8;color:#171717;
+ font-family:"Noto Sans Telugu",Arial,sans-serif
+}
+.toolbar{
+ background:#202020;color:white;padding:12px;
+ display:flex;align-items:center;justify-content:center;
+ gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5
+}
+button,input{
+ padding:9px 13px;border:1px solid #aaa;
+ border-radius:4px;font-size:14px
+}
+button{cursor:pointer;background:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+.toolbar button{background:#333;color:white;border-color:#666}
+.toolbar button:hover{background:#555}
+#pages{max-width:1250px;margin:18px auto;padding:0 10px}
+.paper{
+ background:#fff;margin:0 auto 20px;
+ max-width:1100px;min-height:1250px;
+ padding:22px;box-shadow:0 2px 12px #888;
+ transform-origin:top center
+}
+.masthead{
+ text-align:center;background:#ffe34d;
+ border:2px solid #222;padding:12px;margin-bottom:5px
+}
+.logo{font-size:42px;font-weight:900;color:#a40000}
+.tagline{font-size:13px;font-weight:bold}
+.edition{
+ background:#176b36;color:white;text-align:center;
+ padding:7px;font-size:13px;font-weight:bold
+}
+.paper-date{
+ display:flex;justify-content:space-between;
+ border-bottom:2px solid #222;padding:7px 0;
+ font-size:12px;font-weight:bold
+}
+.paper-heading{
+ text-align:center;font-size:25px;font-weight:900;
+ padding:13px 0;border-bottom:3px double #222;
+ color:#9d0038
+}
+.news-layout{
+ display:grid;grid-template-columns:1.5fr 1fr 1fr;
+ gap:12px;margin-top:15px
+}
+.news{
+ border-bottom:1px solid #888;padding-bottom:10px;
+ margin-bottom:12px;overflow:hidden
+}
+.news h2,.news h3{
+ margin:5px 0;color:#a00038;line-height:1.5
+}
+.news h2{font-size:24px}
+.news h3{font-size:18px}
+.news p{font-size:14px;line-height:1.8;text-align:justify;margin:5px 0}
+.news img{
+ width:100%;height:180px;object-fit:cover;
+ display:block;margin:7px 0
+}
+.lead img{height:260px}
+.small-news img{height:115px}
+.category{
+ color:#176b36;font-weight:bold;font-size:11px
+}
+.news-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:10px
+}
+.page-footer{
+ border-top:2px solid #222;margin-top:20px;
+ padding-top:8px;display:flex;justify-content:space-between;
+ font-size:12px;font-weight:bold
+}
+.thumbnails{
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;margin:15px auto
+}
+.thumbnails button.active{background:#176b36;color:white}
+.status{text-align:center;padding:25px;font-weight:bold}
+#zoomLabel{min-width:48px;text-align:center}
+@media(max-width:650px){
+ #pages{padding:0;margin:8px auto}
+ .paper{padding:9px;min-height:1000px;margin-bottom:10px}
+ .logo{font-size:30px}
+ .paper-heading{font-size:19px}
+ .news-layout{grid-template-columns:1.2fr 1fr;gap:7px}
+ .news-layout .third-column{display:none}
+ .news h2{font-size:17px}
+ .news h3{font-size:14px}
+ .news p{font-size:11px;line-height:1.55}
+ .news img{height:110px}
+ .lead img{height:145px}
+ .small-news img{height:85px}
+ .news-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+ .toolbar{gap:6px;padding:8px}
+ button,input{padding:7px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="toolbar">
+ <button onclick="changePage(-1)">❮ Previous</button>
+ <span id="pageInfo">Page 1</span>
+ <button onclick="changePage(1)">Next ❯</button>
+ <button onclick="zoom(-10)">−</button>
+ <span id="zoomLabel">100%</span>
+ <button onclick="zoom(10)">+</button>
+ <input type="date" id="dateFilter">
+ <button onclick="loadNews()">View Date</button>
+ <button onclick="resetDate()">Latest</button>
+</div>
+
+<div id="thumbnails" class="thumbnails"></div>
+<div id="pages">
+ <div class="status">Loading Durava News ePaper...</div>
+</div>
+
+<script>
+let allNews=[];
+let filteredNews=[];
+let currentPage=0;
+let zoomLevel=100;
+const perPage=6;
+
+const fallbackImage=
+ "https://placehold.co/600x350?text=Durava+News";
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,
+  c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function imageURL(item){
+ return item.imageUrl || item.image_url || fallbackImage;
+}
+
+function formatDate(value){
+ if(!value)return "Date unavailable";
+ const d=new Date(value);
+ return isNaN(d)?"Date unavailable":
+  d.toLocaleDateString("en-IN");
+}
+
+function makeNews(item,index,lead=false){
+ const title=escapeHTML(item.title);
+ const content=escapeHTML(item.content);
+ const category=escapeHTML(item.category || "Local");
+ const location=escapeHTML(item.location || "");
+ const image=escapeHTML(imageURL(item));
+ const heading=lead?"h2":"h3";
+
+ return `
+ <article class="news ${lead?"lead":"small-news"}">
+  <div class="category">${category} ${location?" | "+location:""}</div>
+  <${heading}>${title}</${heading}>
+  <img src="${image}" alt="${title}"
+   onerror="this.src='${fallbackImage}'">
+  <p>${content}</p>
+ </article>`;
+}
+
+function render(){
+ const totalPages=Math.ceil(filteredNews.length/perPage);
+ if(currentPage>=totalPages)currentPage=Math.max(0,totalPages-1);
+
+ document.getElementById("pageInfo").textContent=
+  `Page ${totalPages?currentPage+1:0} / ${totalPages}`;
+
+ const start=currentPage*perPage;
+ const items=filteredNews.slice(start,start+perPage);
+
+ if(!items.length){
+  document.getElementById("pages").innerHTML=
+   '<div class="status">No news available for this date.</div>';
+  renderThumbnails(totalPages);
+  return;
+ }
+
+ const lead=items[0];
+ const second=items[1];
+ const third=items[2];
+ const remaining=items.slice(3);
+
+ let html=`
+ <section class="paper" id="paper">
+  <header class="masthead">
+   <div class="logo">DURAVA NEWS</div>
+   <div class="tagline">తెలుగు ప్రజల కోసం తాజా వార్తలు</div>
+  </header>
+  <div class="edition">తెలుగు దినపత్రిక | DIGITAL ePAPER</div>
+  <div class="paper-date">
+   <span>తెలుగు వార్తలు</span>
+   <span>${formatDate(lead.publishedAt)}</span>
+   <span>పేజీ ${currentPage+1}</span>
+  </div>
+  <div class="paper-heading">నేటి ముఖ్య వార్తలు</div>
+
+  <div class="news-layout">
+   <div>${makeNews(lead,0,true)}</div>
+   <div>${second?makeNews(second,1):""}</div>
+   <div class="third-column">${third?makeNews(third,2):""}</div>
+  </div>
+
+  <div class="news-grid">
+   ${remaining.map((item,i)=>makeNews(item,i+3)).join("")}
+  </div>
+
+  <footer class="page-footer">
+   <span>DURAVA NEWS</span>
+   <span>Page ${currentPage+1}</span>
+   <span>www.duravanews.com</span>
+  </footer>
+ </section>`;
+
+ document.getElementById("pages").innerHTML=html;
+ applyZoom();
+ renderThumbnails(totalPages);
+}
+
+function renderThumbnails(total){
+ const el=document.getElementById("thumbnails");
+ el.innerHTML="";
+ for(let i=0;i<total;i++){
+  const btn=document.createElement("button");
+  btn.textContent="Page "+(i+1);
+  if(i===currentPage)btn.classList.add("active");
+  btn.onclick=()=>{currentPage=i;render()};
+  el.appendChild(btn);
+ }
+}
+
+function changePage(amount){
+ const total=Math.ceil(filteredNews.length/perPage);
+ currentPage=Math.max(0,Math.min(total-1,currentPage+amount));
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function zoom(amount){
+ zoomLevel=Math.max(60,Math.min(140,zoomLevel+amount));
+ document.getElementById("zoomLabel").textContent=zoomLevel+"%";
+ applyZoom();
+}
+
+function applyZoom(){
+ const paper=document.getElementById("paper");
+ if(paper){
+  paper.style.zoom=(zoomLevel/100);
+ }
+}
+
+async function loadNews(){
+ const date=document.getElementById("dateFilter").value;
+ document.getElementById("pages").innerHTML=
+  '<div class="status">Loading news...</div>';
+
+ try{
+  const response=await fetch("/api/news");
+  if(!response.ok)throw new Error("API error: "+response.status);
+
+  allNews=await response.json();
+  allNews.sort((a,b)=>
+   new Date(b.publishedAt||0)-new Date(a.publishedAt||0));
+
+  filteredNews=date?
+   allNews.filter(n=>
+    n.publishedAt && n.publishedAt.substring(0,10)===date
+   ):allNews;
+
+  currentPage=0;
+  render();
+ }catch(error){
+  document.getElementById("pages").innerHTML=
+   '<div class="status">Unable to load news. Please try again.</div>';
+  console.error(error);
+ }
+}
+
+function resetDate(){
+ document.getElementById("dateFilter").value="";
+ loadNews();
+}
+
+loadNews();
+</script>
+</body>
+</html>
